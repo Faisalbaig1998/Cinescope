@@ -1,12 +1,12 @@
 import type { Movie } from "../../../types/movie";
 import MovieCard from "./MovieCard";
+import { memo } from "react";
 
 interface MovieGridProps {
   movies: Movie[];
 }
 
-function MovieGrid({ movies }: MovieGridProps) {
-  // throw new Error("Testing MovieGrid Boundary");
+const MovieGrid = memo(({ movies }: MovieGridProps) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
       {movies.map((movie) => {
@@ -14,6 +14,6 @@ function MovieGrid({ movies }: MovieGridProps) {
       })}
     </div>
   );
-}
+});
 
 export default MovieGrid;

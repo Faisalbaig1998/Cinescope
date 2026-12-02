@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from "react";
+import { memo } from "react";
 
 type SearchBarProps = {
   value: string;
@@ -29,4 +30,4 @@ function SearchBar({
   );
 }
 
-export default SearchBar;
+export default memo(SearchBar);

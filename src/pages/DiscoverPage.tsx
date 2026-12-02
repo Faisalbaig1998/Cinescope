@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getDiscoverMovies, searchMovies } from "../services/tmdb";
 import { useSearchParams } from "react-router-dom";
 import type { Movie } from "../types/movie";
-
 import MovieGridSkeleton from "../features/movies/components/MovieGridSkeleton";
 import MovieGrid from "../features/movies/components/MovieGrid";
 import SearchBar from "../components/common/SearchBar";
@@ -48,10 +47,10 @@ function DiscoverPage() {
     setCurrentPage((prev) => prev + 1);
   };
 
-  const handleSearchChange = (value: string) => {
+  const handleSearchChange = useCallback((value: string) => {
     setSearchQuery(value);
     setCurrentPage(1);
-  };
+  }, []);
 
   // Fetch movies whenever filters, page or retry count changes
   useEffect(() => {
